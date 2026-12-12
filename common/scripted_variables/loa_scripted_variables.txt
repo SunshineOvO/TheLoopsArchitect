@@ -1,0 +1,22 @@
+# The Loop's Architect - Scripted Variables
+# 轮回的造物主 - 脚本变量
+#
+# 集中管理数值，方便后续平衡调整。
+# 变量名统一使用 @loa_ 前缀，避免与其他模组冲突。
+#
+# 注意：@变量 在同一文件内有效；跨文件引用建议各自定义或改用 scripted_variables
+# 原版定义（common/scripted_variables/00_scripted_variables.txt）可直接复用。
+
+# --- 裂隙进度 / 难度 ---
+# 对应原版 astral_rift_* 难度档位（0 最温和，6 最难）
+@loa_difficulty_opening = 0          # 开场：无检定风险
+@loa_difficulty_exploration = 2      # 中段：轻度检定
+@loa_difficulty_confrontation = 4    # 高潮：中度检定
+
+# --- 奖励 ---
+@loa_reward_small = 40               # 星界线小型奖励基础值
+@loa_reward_large = 100              # 星界线大型奖励基础值
+
+# --- 演算回响（专属修正持续时间）---
+@loa_echo_duration_short = 900       # 15 年（游戏内 day 单位）
+@loa_echo_duration_long = 1800       # 30 年

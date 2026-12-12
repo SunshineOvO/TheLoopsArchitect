@@ -1,0 +1,34 @@
+# The Loop's Architect - Astral Rift Definitions
+# 轮回的造物主 - 星界裂隙定义
+#
+# 原版语法参考：common/astral_rifts/00_astral_rifts.txt
+#
+# 一个 rift 定义就是一个「可被抽到的裂隙池条目」：
+#   name           -> 本地化键，决定裂隙在星图上显示的名字
+#   event_weight   -> 抽中权重；可在其中用 modifier 做条件加权
+#   flags          -> 特殊标记（can_reward_relic r_xxx 表示该裂隙可产出遗物）
+#   event          -> 进入裂隙时触发的第一个事件 id
+#   on_roll_failed -> 检定失败时执行的效果（通常直接沿用原版的）
+#
+# 注意：本文件不需要 is_triggered_only；裂隙本体是否出现在银河里由游戏的
+# 裂隙生成逻辑决定。事件内部如需 DLC 限制再单独判断。
+
+# =========================================================
+# 轮回的造物主
+# =========================================================
+# 同名裂隙，抽取权重 1（与原版普通裂隙持平）。
+# 后续如希望它更常见，调高 weight 或追加 modifier。
+
+loa_the_loops_architect = {
+	name = loa_astral_rift_name
+	event_weight = {
+		weight = 1
+	}
+	flags = {
+		loa_rift
+	}
+	event = loa_astral_rift.100
+	on_roll_failed = {
+		standard_astral_rift_on_roll_failed = yes
+	}
+}

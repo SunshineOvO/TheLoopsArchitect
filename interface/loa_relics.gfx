@@ -1,0 +1,31 @@
+# The Loop's Architect - Interface / Sprite Definitions
+# 轮回的造物主 - 图标定义
+#
+# 原版语法参考：interface/relics_view.gfx
+#
+# 【说明】
+# 框架阶段暂时复用原版贴图（r_celestial_tear.dds），保证不出现紫黑格。
+# 后续做好自制美术后，把 texturefile 换成本模组 gfx/ 下的 dds 即可。
+#
+# sprite 的 name 必须与 common/relics/loa_relics.txt 中的 portrait 字段一致。
+
+spriteTypes = {
+	spriteType = {
+		name = "GFX_relic_loa_loop_core"
+		texturefile = "gfx/interface/icons/relics/r_celestial_tear.dds"
+		effectFile = "gfx/FX/buttonstate.shader"
+		animation = {
+			animationmaskfile = "gfx/interface/icons/relics/r_celestial_tear_shine.dds"
+			animationtexturefile = "gfx/interface/icons/relics/shine_overlay.dds"
+			animationrotation = -60.0
+			animationlooping = yes
+			animationtime = 20
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "rotating"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+}

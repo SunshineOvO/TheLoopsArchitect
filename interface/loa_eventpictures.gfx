@@ -1,0 +1,19 @@
+# The Loop's Architect - Event Picture Sprites
+# 轮回的造物主 - 事件插图定义
+#
+# 原版语法参考：interface/eventpictures.gfx
+#
+# 【说明】
+# 原版全部事件图统一为 450×150（3:1），不是 16:9。
+# 本模组用 1350×450（3 倍），保持 3:1 比例。
+#
+# 主体需偏右放置：事件窗口中左侧约 1/5 会被文本列压住。
+
+spriteTypes = {
+	spriteType = {
+		name = "GFX_evt_loa_the_loops_architect"
+		texturefile = "gfx/event_pictures/loa_the_loops_architect.png"
+		masking_texture = "gfx/interface/situation_log/event_mask.dds"
+		alwaystransparent = yes
+	}
+}

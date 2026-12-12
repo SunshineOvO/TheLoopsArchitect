@@ -1,0 +1,78 @@
+# The Loop's Architect - Relic Definitions
+# 轮回的造物主 - 遗物定义
+#
+# 原版语法参考：common/relics/relics.txt
+#
+# 【必需字段】
+#   activation_duration  激活冷却（天）
+#   portrait             图标 sprite 名（在 interface/*.gfx 中定义）
+#   sound                激活音效
+#   resources            分类与激活花费
+#   ai_weight            AI 倾向
+#   triggered_country_modifier  常驻国家修正（持有即生效）
+#   score                评分（AI / 展示排序）
+#   active_effect        主动激活效果
+#   possible             激活条件（这里直接复用原版检查内联脚本）
+#
+# 【本地化键约定】
+#   r_loa_loop_core        遗物名
+#   r_loa_loop_core_desc   遗物描述
+#   loa_loop_core_modifier 常驻修正名（= active_effect 中引用的 modifier）
+#   loa_relic_triumph      主动生效的临时修正名
+
+# =========================================================
+# 遗物：轮回之核
+# =========================================================
+# 由「轮回的造物主」裂隙终局事件产出（见 events/loa_astral_rift_events.txt）。
+
+r_loa_loop_core = {
+	activation_duration = @triumph_duration
+	portrait = "GFX_relic_loa_loop_core"
+	sound = "relic_activation_celestial_tear"
+
+	resources = {
+		category = relics
+		# 激活花费
+		cost = {
+			unity = @activation_cost
+		}
+	}
+
+	ai_weight = {
+		weight = 100
+	}
+
+	# 持有期间常驻修正
+	triggered_country_modifier = {
+		potential = {
+			always = yes
+		}
+		country_unity_produces_mult = 0.10
+		all_technology_research_speed = 0.05
+	}
+
+	score = 5000
+
+	# 主动激活：临时强力修正
+	active_effect = {
+		add_modifier = {
+			modifier = "loa_relic_triumph"
+			days = @triumph_duration
+		}
+		custom_tooltip = relic_triumph_cooldown
+		hidden_effect = {
+			add_modifier = {
+				modifier = "relic_activation_cooldown"
+				days = @triumph_duration
+			}
+		}
+	}
+
+	# 激活条件：复用原版冷却检查
+	possible = {
+		inline_script = {
+			script = relics/activation_checks
+			RELIC = r_loa_loop_core
+		}
+	}
+}

@@ -1,0 +1,239 @@
+# The Loop's Architect - Astral Rift Event Chain
+# 轮回的造物主 - 星界裂隙事件链
+#
+# 原版语法参考：events/astral_rifts_0_events.txt
+#
+# 【设定】
+# 这道裂隙通向另一条世界线：在那里，人类已经灭绝了一百万年。
+# 一台机仆主脑「大肥鱼」仍在那条世界线的行星上，反复重塑生态、
+# 试图复刻旧人类；失败就用中子灭杀把星球格式化，然后重启。
+#
+# 【世界线分叉（由玩家种族决定）】
+#   - 非人类：连门都进不去，只收到主权声明广播 + 一段强制通讯，
+#     然后被「轮回的造物主」以堕落帝国式的语气划下界线，无功而返。
+#   - 人类：权限全部通过，走完整剧情链，最终带她归乡。
+# 判定用 explorer = { owner = { is_human_species = yes } }：
+# 裂隙事件的根作用域是科学家，所以要先切到 explorer 再切到 owner。
+#
+# 【结构】
+#   入口 .100（标题按种族分叉：非人类「轮回的造物主」/ 人类「另一个太阳系？」）
+#     ├─ 非人类 → .110 无功而返（finish）
+#     └─ 人类   → A 发送通讯链接 → .130 失落的遗孤 → .150 坦白 ┐
+#                 B 使用权限隐藏 → .135 失控的遗孤 → .145 重逢 ┴→ .160 归乡（finish）
+#
+# 【关键写法】
+#   astral_rift = yes            标记为裂隙事件
+#   is_triggered_only = yes      只由裂隙链推进
+#   difficulty = @...            检定难度
+#   set_next_astral_rift_event   推进下一事件
+#   finish_astral_rift = yes     结束并离开裂隙
+#   explorer = { ... }           作用域切到科学家（奖励一般写在这里）
+#   title/desc 的 { trigger text } 条件块：按种族切换标题与描述
+
+namespace = loa_astral_rift
+
+# =========================================================
+# 入口 —— 世界线分叉点
+# 标题：非人类「轮回的造物主」/ 人类「另一个太阳系？」
+# =========================================================
+astral_rift_event = {
+	id = loa_astral_rift.100
+
+	# --- 非人类标题 ---
+	title = {
+		trigger = {
+			explorer = { owner = { is_human_species = no } }
+		}
+		text = loa_astral_rift.100.name.xeno
+	}
+	# --- 人类标题 ---
+	title = {
+		trigger = {
+			explorer = { owner = { is_human_species = yes } }
+		}
+		text = loa_astral_rift.100.name.human
+	}
+
+	# --- 非人类描述：主权声明广播 + 强制通讯 ---
+	desc = {
+		trigger = {
+			explorer = { owner = { is_human_species = no } }
+		}
+		text = loa_astral_rift.100.desc.xeno
+	}
+	# --- 人类描述：太阳系比对 + 权限通过 ---
+	desc = {
+		trigger = {
+			explorer = { owner = { is_human_species = yes } }
+		}
+		text = loa_astral_rift.100.desc.human
+	}
+
+	picture = GFX_evt_loa_the_loops_architect
+	show_sound = ap_rift_event_0_astral_wonder
+	difficulty = @loa_difficulty_opening
+	astral_rift = yes
+	is_triggered_only = yes
+
+	# 非人类：离开
+	option = {
+		name = loa_astral_rift.100.a.xeno
+		trigger = {
+			explorer = { owner = { is_human_species = no } }
+		}
+		set_next_astral_rift_event = { id = loa_astral_rift.110 }
+	}
+
+	# 人类：A 发送通讯链接
+	option = {
+		name = loa_astral_rift.100.a.human
+		trigger = {
+			explorer = { owner = { is_human_species = yes } }
+		}
+		set_next_astral_rift_event = { id = loa_astral_rift.130 }
+	}
+
+	# 人类：B 使用权限隐藏
+	option = {
+		name = loa_astral_rift.100.b.human
+		trigger = {
+			explorer = { owner = { is_human_species = yes } }
+		}
+		set_next_astral_rift_event = { id = loa_astral_rift.135 }
+	}
+}
+
+# =========================================================
+# 非人类线终点 —— 无功而返
+# =========================================================
+astral_rift_event = {
+	id = loa_astral_rift.110
+	title = loa_astral_rift.110.name
+	desc = loa_astral_rift.110.desc
+	picture = GFX_evt_loa_the_loops_architect
+	show_sound = ap_rift_event_9_cosmic_calm
+	difficulty = @loa_difficulty_opening
+	astral_rift = yes
+	is_triggered_only = yes
+
+	option = {
+		name = loa_astral_rift.110.a
+		explorer = {
+			astral_thread_small_reward = yes
+		}
+		finish_astral_rift = yes
+	}
+}
+
+# =========================================================
+# A 线 —— 失落的遗孤
+# =========================================================
+astral_rift_event = {
+	id = loa_astral_rift.130
+	title = loa_astral_rift.130.name
+	desc = loa_astral_rift.130.desc
+	picture = GFX_evt_loa_the_loops_architect
+	show_sound = ap_rift_event_3_multidimensional_noise
+	difficulty = @loa_difficulty_exploration
+	astral_rift = yes
+	is_triggered_only = yes
+
+	option = {
+		name = loa_astral_rift.130.a
+		set_next_astral_rift_event = { id = loa_astral_rift.150 }
+	}
+}
+
+# =========================================================
+# B 线 —— 失控的遗孤
+# =========================================================
+astral_rift_event = {
+	id = loa_astral_rift.135
+	title = loa_astral_rift.135.name
+	desc = loa_astral_rift.135.desc
+	picture = GFX_evt_loa_the_loops_architect
+	show_sound = ap_rift_event_3_clock_slowing_down
+	difficulty = @loa_difficulty_exploration
+	astral_rift = yes
+	is_triggered_only = yes
+
+	option = {
+		name = loa_astral_rift.135.a
+		set_next_astral_rift_event = { id = loa_astral_rift.145 }
+	}
+}
+
+# =========================================================
+# B 线 —— 重逢
+# =========================================================
+astral_rift_event = {
+	id = loa_astral_rift.145
+	title = loa_astral_rift.145.name
+	desc = loa_astral_rift.145.desc
+	picture = GFX_evt_loa_the_loops_architect
+	show_sound = ap_rift_event_0_astral_wonder
+	difficulty = @loa_difficulty_exploration
+	astral_rift = yes
+	is_triggered_only = yes
+
+	option = {
+		name = loa_astral_rift.145.a
+		set_next_astral_rift_event = { id = loa_astral_rift.160 }
+	}
+}
+
+# =========================================================
+# A 线 —— 坦白
+# =========================================================
+astral_rift_event = {
+	id = loa_astral_rift.150
+	title = loa_astral_rift.150.name
+	desc = loa_astral_rift.150.desc
+	picture = GFX_evt_loa_the_loops_architect
+	show_sound = ap_rift_event_3_clock_slowing_down
+	difficulty = @loa_difficulty_confrontation
+	astral_rift = yes
+	is_triggered_only = yes
+
+	option = {
+		name = loa_astral_rift.150.a
+		set_next_astral_rift_event = { id = loa_astral_rift.160 }
+	}
+}
+
+# =========================================================
+# 共享终点 —— 归乡
+# =========================================================
+astral_rift_event = {
+	id = loa_astral_rift.160
+	title = loa_astral_rift.160.name
+	desc = loa_astral_rift.160.desc
+	picture = GFX_evt_loa_the_loops_architect
+	show_sound = ap_rift_event_9_cosmic_calm
+	difficulty = @loa_difficulty_opening
+	astral_rift = yes
+	is_triggered_only = yes
+
+	after = {
+		explorer = {
+			astral_thread_large_reward = yes
+
+			# =================================================
+			# === 专属奖励钩子（后续填充）===
+			# =================================================
+			# 遗物（id 已在 common/relics/loa_relics.txt 定义）：
+			#   add_relic = r_loa_loop_core
+			# 科技：
+			#   give_technology = { tech = loa_tech_loop_insight message = yes }
+			# 国家修正（修正已在 common/static_modifiers 定义）：
+			#   add_modifier = { modifier = loa_loop_echo days = 30 }
+			# 注：explorer 内部写效果会自动作用于该科学家所属国家，无需再包 owner
+			# =================================================
+		}
+	}
+
+	option = {
+		name = loa_astral_rift.160.a
+		finish_astral_rift = yes
+	}
+}

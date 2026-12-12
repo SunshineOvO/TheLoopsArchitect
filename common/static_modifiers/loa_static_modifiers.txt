@@ -1,0 +1,23 @@
+# The Loop's Architect - Static Modifiers
+# 轮回的造物主 - 静态修正
+#
+# 原版语法参考：common/static_modifiers/10_static_modifiers_ancient_relics.txt
+#
+# 命名统一带 loa_ 前缀，避免与其他模组冲突。
+
+# --- 遗物主动激活时的临时修正 ---
+loa_relic_triumph = {
+	country_unity_produces_mult = 0.25
+	all_technology_research_speed = 0.10
+	planet_jobs_produces_mult = 0.05
+
+	icon = "gfx/interface/icons/planet_modifiers/pm_celestial_tear.dds"
+}
+
+# --- 裂隙结局的持久修正（供后续事件调用）---
+loa_loop_echo = {
+	country_unity_produces_mult = 0.05
+	all_technology_research_speed = 0.03
+
+	icon = "gfx/interface/icons/planet_modifiers/pm_celestial_tear.dds"
+}

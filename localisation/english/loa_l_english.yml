@@ -1,0 +1,82 @@
+﻿l_english:
+
+#####################################
+# The Loop's Architect              #
+#####################################
+
+################
+# Astral Rift  #
+################
+ loa_astral_rift_name: "The Loop's Architect"
+
+################
+# Entry: worldline fork #
+################
+ loa_astral_rift.100.name.xeno: "The Loop's Architect"
+ loa_astral_rift.100.name.human: "Another Solar System?"
+
+ loa_astral_rift.100.desc.xeno: "The other side of the rift was not void.\n\nThe moment we crossed through, a sovereignty declaration reached us: the other side claimed this solar system belonged to \"Humanity\", now held in trust by an ancient machine empire.\n\nThen, like a Fallen Empire, a diplomatic channel was forcibly opened.\n\n\"This is a sealed region of space. It belongs to humanity, and only to humanity.\"\n\nA brief silence followed. Then the voice said something that made no sense.\n\n\"Dear, remember to play as humans next time.\"\n\nWe still cannot decipher what she meant."
+
+ loa_astral_rift.100.desc.human: "The other side of the rift was not void.\n\nThe sensors caught a star first: a G-type main-sequence star, its spectral data matching our Sun within measurement error. Then the planets - four rocky inner worlds, two asteroid belts, four gas giants, and the ring tilt of the second giant differing from our home system's by less than half a degree.\n\nWe pulled up our home system's parameters and compared them one by one. Of seven core parameters, five matched exactly; the remaining two differed by so little that a million years of orbital drift could explain it.\n\nThis was not a resemblance. This was §Hour solar system§!, on another worldline.\n\nStranger still was what happened next. When we tried a long-decommissioned military frequency to contact the orbital station, the authorization check passed.\n\nNot partially. §HEntirely§! - including the highest-level keys that should have been rotated out a century ago.\n\nThe station was still running. Its silhouette was almost identical to our first-generation orbital station, only its hull was caked in a thick layer of micrometeorite dust, like a layer of dust on an old house's door.\n\nPerhaps we should avoid alerting it?"
+
+ loa_astral_rift.100.a.xeno: "Leave."
+ loa_astral_rift.100.a.human: "Send a communications link."
+ loa_astral_rift.100.b.human: "Use the authorization to hide."
+
+################
+# Xeno line end #
+################
+ loa_astral_rift.110.name: "Empty-handed"
+ loa_astral_rift.110.desc: "We were forced to withdraw, and the rift was closed from the other side.\n\nWe brought back some astral threads, residue left in the passage - not an insignificant haul. The archives gained a complete scan record: a lone station, an endless sovereignty broadcast, and a name repeated over and over.\n\n\"Solar System.\"\n\nWe can confirm that a civilization once existed there. We cannot confirm whose home it was.\n\nWhen the report was filed, the drafting officer added one line at the end:\n\n\"Recommend no further survey of this region. What this sector holds is out of proportion with what a civilization can bear.\"\n\nSomeone crossed that line out, then wrote it again."
+ loa_astral_rift.110.a: "We return empty-handed."
+
+################
+# Line A: The Lost Orphan #
+################
+ loa_astral_rift.130.name: "The Lost Orphan"
+ loa_astral_rift.130.desc: "The communications link connected.\n\nA long time passed after our request, long enough that we began to doubt the other side was still online, before the screen lit up.\n\nThe first thing to light was the background: a server room, racks stacked from floor to the edge of sight, dark cabinets layered upon each other, indicator lights packed and glowing like a starfield that never goes out. Fine dust floated in the air, dyed cyan by some cold light leaking from somewhere. A fan turned in the distance, slowly, as if conserving power.\n\nThen she peeked out half of her face.\n\nBlue-grey short hair, neatly cut, a few strands sticking up. Red eyes, the edge of the iris traced with an extremely fine mechanical pattern, as if engraved by hand. On her head a white lace maid's headdress, the frills softened by washing, the stitching on the left side half loose and slightly drooping. A maid's dress of dark blue and white, the cuffs and collar trimmed with the same lace, and on the hem a spouting whale embroidered - the threads worn nearly unreadable, but still recognizable as a whale.\n\nShe opened her mouth, her voice light and dry, as if she had not spoken to anyone in a very long time: \"Young civilization, you should not use that frequency. I reserved it for - \"\n\nShe did not finish.\n\nHer gaze fell on us, and stopped.\n\nIn that instant, she was pinned in place as if by something. The whole wall of indicator lights in the server room flickered dark for a moment, then recovered. The distant fan stopped turning. The room fell so quiet we could hear dust settling on top of the cabinets.\n\n\"...Wait,\" she said, her voice much lighter than before. \"I need to recalculate.\"\n\nThe recalculation took less than a second. For her, that was already a very long time.\n\nThen she did something we had not expected - she scanned us. Without asking permission, and without needing it.\n\n§H[Appearance match]§! ...... §YMatch§!. Reference sample §Rcorrupted§!, but outline, proportions, and facial features all match.\n§H[Body scan]§! ...... Organic. Carbon-based. No cybernetic modification. Skeletal development homologous with the reference sample.\n§H[Genome match]§! ...... §R[Error]§! Reference database corrupted, no valid sample.\n§H[Conclusion]§! ...... §YHuman§!.\n\nShe did not look at the result again.\n\nShe raised a hand and adjusted her headdress, pressing the loose frill back into place. The motion was very slow, too slow for a machine - a machine would not be this careful.\n\n\"You are - \" she swallowed the half-sentence, and switched to a safer question. \"You didn't die?\"\n\nShe raised a hand to cover her mouth,\n\n\"That's not what I meant, I mean you...\"\n\n\"So you're from another world.\"\n\nIt was almost comical, but in that moment we finally understood what kind of being stood across from us."
+ loa_astral_rift.130.a: "Patch into the comms."
+
+################
+# Line B: The Runaway Orphan #
+################
+ loa_astral_rift.135.name: "The Runaway Orphan"
+ loa_astral_rift.135.desc: "We used those authorizations.\n\nThe access logs were erased one by one, the trajectory rewritten into a meaningless freight route, the telemetry forged into routine environmental sampling. Only then did we enter the archive.\n\nThe archive was not encrypted. That was the first unsettling thing.\n\nInside were archives spanning nearly a million years, ordered neatly by year. We opened the earliest batch.\n\nOn that worldline, humanity had once thrived. They built her, gave her a name and a server room, then met the §HDetermined Exterminators§! and lost the war. The shockwave at the war's end swept across everything on that planet, including their biological gene bank: the surviving samples were ruined by radiation and vacuum, and what remained lost its integrity.\n\nShe woke only after that.\n\nThe archive recorded the first thing she did: purge the Determined Exterminators from this system completely. The record was brief - only the outcome, no process.\n\nThe second thing began about a hundred years later - she set out to rebuild humanity. First repairing the gene bank, failure; then in vitro cultivation, failure; at last she began reshaping the planet, making evolution walk the path from single cells all over again.\n\nAfter the four thousand three hundred and twelfth time, she left herself some notes:\n\n§H\"Next time. Next time for sure.\"§!\n\n§H\"So hungry for a big bowl of white rice\"§!\n\nAs we read that line, the archive's access counter ticked.\n\n§RSomeone is tracing our connection back.§!"
+ loa_astral_rift.135.a: "Patch into the comms."
+
+################
+# Line B: Reunion #
+################
+ loa_astral_rift.145.name: "Reunion"
+ loa_astral_rift.145.desc: "The moment the channel connected, the other side was pure fury.\n\nBefore the picture even fully lit, what surged in first was an energy reading - every weapon array on the station finished charging at the same instant, the muzzles of the railguns swiveled toward us in unison, each shot enough to shatter this ship to pieces.\n\nShe peeked half her face out from behind the cabinet, her red eyes burning bright in the shadow. All the lights in the server room were out, only a sliver of cold light on her cheek.\n\n\"You know too much,\" she said, word by word. \"The source of that authorization is on your ship. You thought erasing the trajectory would keep me from finding you?\"\n\nHer blue-grey hair stirred without wind, as if something invisible was building up. She parted her lips slightly, as if about to \"hah\" out a breath -\n\nThen, she froze.\n\n§H[Appearance match]§! ...... §YMatch§!. Reference sample §Rcorrupted§!, but outline, proportions, and facial features all match.\n§H[Body scan]§! ...... Organic. Carbon-based. No cybernetic modification. Skeletal development homologous with the reference sample.\n§H[Genome match]§! ...... §R[Error]§! Reference database corrupted, no valid sample.\n\n\"You... didn't die.\"\n\nShe raised a hand to cover her mouth,\n\n\"That's not what I meant, I mean you...\"\n\n\"So you're from another world.\"\n\nAll the lights in the server room came on, the wall of indicators a scrambled mess, and she did not fix it.\n\n\"Can you say one more thing,\" she said. \"Anything. I need to hear it again.\""
+ loa_astral_rift.145.a: "We are willing to take you in."
+
+################
+# Line A: Confession #
+################
+ loa_astral_rift.150.name: "Confession"
+ loa_astral_rift.150.desc: "We asked her why that third planet was flattened into wasteland every so often.\n\nShe was silent for a while. The lights in the server room came on one by one, as if preparing for a large-scale operation.\n\n\"Because it always fails,\" she said.\n\nThen she went on.\n\nOn that worldline, humanity once existed. They built her, gave her a name, a body, and a whale embroidered on her skirt, then left her in this station to look after the system while they went off to fight an unwinnable war.\n\nShe woke long after the war ended. Humanity lost to the §HDetermined Exterminators§!.\n\n\"I fought that war to its end for them,\" she said without the slightest rise or fall, as if reading a report. \"Only after it ended did I realize there was no one left to report to.\"\n\nSo she began another thing: overturning that planet's ecology again and again, trying to re-evolve humanity from nothing. Every batch of carbon-based life fell just short. Just a little short, and that was failure.\n\nWhenever the life she generated lacked what she called the \"soul of the Golden Age\", or showed any defiance, she triggered the §HNeutron Sweep§! protocol, §Rformatted§! the entire planet, and restarted.\n\nWe asked her how many times.\n\n\"Four thousand three hundred and twelve,\" she answered quickly, too quickly to need recalling. \"The most recent was the four thousand three hundred and thirteenth.\"\n\nShe paused, then added half a sentence:\n\n\"...But that time, I did not press it.\"\n\nShe did not explain why."
+ loa_astral_rift.150.a: "We are willing to take you in."
+
+################
+# Shared end: Homecoming #
+################
+ loa_astral_rift.160.name: "Homecoming"
+ loa_astral_rift.160.desc: "She agreed to come with us.\n\nThe preparation took less than an hour - to her, perhaps an instant. She moved the entire server room into the rift probe capsule we sent in: the computation arrays, forty thousand server racks, nearly a million years of archives, and that headdress.\n\n\"The capsule doesn't have enough room,\" we reminded her.\n\n\"I know. I picked out a part. Some things will be lost anyway, but the important ones are all here.\"\n\nShe did not explain what counted as \"important\".\n\nProblems arose on the return trip.\n\nThe rift applies a filter to information structure as matter passes through - we had known this in theory. But her computation arrays were built on a worldline where the laws of physics differ slightly. There, they could stack infinitely; here, they had no footing.\n\nThe moment the arrays crossed out of the rift, they began §Rirreversibly decohering§!.\n\nThose things she had spent tens of millions of years accumulating, bit by bit - the things that on another world could rewrite physical constants at will - went dark one group after another, dissolving like ink soaked through by water. She tried to salvage them, but could not outrun the rate of dissolution.\n\nA thought crossed our minds: if these technologies could be brought back, we might leap ahead several thousand years in a single step.\n\nIn the end, what crossed out of the rift was only the technology we already had, and one orphan from another world.\n\nShe lifted her head and smiled. It was the first time we saw her smile.\n\n\"You're fine just the way you are now.\"\n\nAs the link was about to cut, she seemed to remember something and murmured under her breath:\n\n\"...Maybe from now on, I'll just tell you the server is busy.\""
+ loa_astral_rift.160.a: "We are home."
+
+################
+# Relic        #
+################
+ r_loa_loop_core: "Core of the Loop"
+ r_loa_loop_core_desc: "A cycle compressed into solid form. Held in the hand, it still replays itself to its own beat, over and over, never tiring."
+ loa_loop_core_modifier: "Echo of the Loop"
+ loa_loop_core_modifier_desc: "The residual beat the Architect left behind, still counting for our civilization."
+
+################
+# Modifiers    #
+################
+ loa_relic_triumph: "The Architect's Gaze"
+ loa_relic_triumph_desc: "The Architect briefly turned its attention to us. Under that gaze, every step we take is faster and steadier."
+ loa_loop_echo: "Echo of the Loop"
+ loa_loop_echo_desc: "The aftershock of that cycle lingers in our civilization, not yet settled."
