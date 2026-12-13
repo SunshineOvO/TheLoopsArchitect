@@ -1,0 +1,52 @@
+# The Loop's Architect - 调试用测试事件
+# 做法借鉴：水银灯 mod 的 00_roz_test_events.txt（hide_window + immediate + 控制台触发）
+#
+# 【用法】
+#   控制台输入：event loa_test.1
+#
+# 【前提】
+#   1. 你的疆域内至少有一个星界裂隙；
+#   2. 最好已经用科研船探索过该裂隙——这样 explorer 作用域才能正确指向你，
+#      否则事件里的种族判定可能取不到国家。
+#
+# 【说明】
+#   astral_rift_event 是 astral_rift 作用域下的 effect，不能像普通事件那样
+#   直接 event <id> 触发。所以这里先定位裂隙，再在其作用域里点火。
+#
+#   正式游玩时不需要这个文件，可整份删除，不影响裂隙本体。
+
+namespace = loa_test
+
+country_event = {
+	id = loa_test.1
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		random_system_within_border = {
+			limit = {
+				astral_rift = { always = yes }
+			}
+			astral_rift = {
+				astral_rift_event = { id = loa_astral_rift.100 }
+			}
+		}
+	}
+}
+
+# 备用：在首都星系里找裂隙触发（适合首都有裂隙的情况）
+country_event = {
+	id = loa_test.2
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		capital_scope = {
+			solar_system = {
+				astral_rift = {
+					astral_rift_event = { id = loa_astral_rift.100 }
+				}
+			}
+		}
+	}
+}
