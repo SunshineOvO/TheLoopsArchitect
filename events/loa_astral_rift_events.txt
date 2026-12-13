@@ -12,7 +12,7 @@
 #   - 非人类：连门都进不去，只收到主权声明广播 + 一段强制通讯，
 #     然后被「轮回的造物主」以堕落帝国式的语气划下界线，无功而返。
 #   - 人类：权限全部通过，走完整剧情链，最终带她归乡。
-# 判定用 explorer = { owner = { is_human_species = yes } }：
+# 判定用 explorer = { is_human_species = yes }：
 # 裂隙事件的根作用域是科学家，所以要先切到 explorer 再切到 owner。
 #
 # 【结构】
@@ -34,37 +34,26 @@ namespace = loa_astral_rift
 
 # =========================================================
 # 入口 —— 世界线分叉点
-# 标题：非人类「轮回的造物主」/ 人类「另一个太阳系？」
+# 注意：astral_rift_event 的 title 不支持条件块（实测会报 Corrupt Event Table Entry），
+#       所以标题固定为裂隙名「轮回的造物主」；种族差异由 desc 条件块承载，
+#       人类线的正文首行用 §Y「另一个太阳系？」§! 作为视觉副标题。
 # =========================================================
 astral_rift_event = {
 	id = loa_astral_rift.100
 
-	# --- 非人类标题 ---
-	title = {
-		trigger = {
-			explorer = { owner = { is_human_species = no } }
-		}
-		text = loa_astral_rift.100.name.xeno
-	}
-	# --- 人类标题 ---
-	title = {
-		trigger = {
-			explorer = { owner = { is_human_species = yes } }
-		}
-		text = loa_astral_rift.100.name.human
-	}
+	title = loa_astral_rift.100.name
 
 	# --- 非人类描述：主权声明广播 + 强制通讯 ---
 	desc = {
 		trigger = {
-			explorer = { owner = { is_human_species = no } }
+			explorer = { is_human_species = no }
 		}
 		text = loa_astral_rift.100.desc.xeno
 	}
 	# --- 人类描述：太阳系比对 + 权限通过 ---
 	desc = {
 		trigger = {
-			explorer = { owner = { is_human_species = yes } }
+			explorer = { is_human_species = yes }
 		}
 		text = loa_astral_rift.100.desc.human
 	}
@@ -79,7 +68,7 @@ astral_rift_event = {
 	option = {
 		name = loa_astral_rift.100.a.xeno
 		trigger = {
-			explorer = { owner = { is_human_species = no } }
+			explorer = { is_human_species = no }
 		}
 		set_next_astral_rift_event = { id = loa_astral_rift.110 }
 	}
@@ -88,7 +77,7 @@ astral_rift_event = {
 	option = {
 		name = loa_astral_rift.100.a.human
 		trigger = {
-			explorer = { owner = { is_human_species = yes } }
+			explorer = { is_human_species = yes }
 		}
 		set_next_astral_rift_event = { id = loa_astral_rift.130 }
 	}
@@ -97,7 +86,7 @@ astral_rift_event = {
 	option = {
 		name = loa_astral_rift.100.b.human
 		trigger = {
-			explorer = { owner = { is_human_species = yes } }
+			explorer = { is_human_species = yes }
 		}
 		set_next_astral_rift_event = { id = loa_astral_rift.135 }
 	}
